@@ -11,8 +11,12 @@
     ).join(' ');
 
   /* 사진, 또는 무엇을 넣을지 적힌 빈 자리 */
-  function media(item, { slot = '', ratio = '2/3', cls = '', eager = false } = {}) {
+  function media(item, { slot = '', ratio = '2/3', cls = '', eager = false, player = false } = {}) {
     const r = (item && item.ratio) || ratio;
+    if (item && item.video) {
+      const attrs = player ? 'controls muted autoplay loop playsinline' : 'muted autoplay loop playsinline preload="auto" tabindex="-1"';
+      return `<div class="media ${cls}" style="aspect-ratio:${r}"><video src="${esc(item.video)}" ${attrs} aria-label="${esc(item.alt || '')}"></video></div>`;
+    }
     if (item && item.src) {
       return `<div class="media ${cls}" style="aspect-ratio:${r}"><img src="${esc(item.src)}" alt="${esc(item.alt || '')}" width="1200" height="${Math.round(1200 / ratioNum(r))}" ${eager ? '' : 'loading="lazy"'} decoding="async"></div>`;
     }
@@ -53,7 +57,9 @@
           <p class="meta">Look ${esc(c.number)}의 영감 이미지</p>
         </div>
         ${c.mood.map((m, i) => `
-          <figure class="mood-item m${i + 1} crop" data-speed="${speeds[i % 8]}">${media(m)}</figure>`).join('')}
+          <figure class="mood-item m${i + 1} crop" data-speed="${speeds[i % 8]}">${m.video
+            ? `<button type="button" class="card-hit" data-lbx="${reg(m, m.alt || m.slot)}" data-cursor="재생" aria-label="${esc(m.alt || m.slot)} 크게 보기">${media(m)}</button>`
+            : media(m)}</figure>`).join('')}
       </section>
 
       <section class="palette container" data-label="Look ${esc(c.number)} 컬러와 소재">

@@ -64,7 +64,7 @@ window.PORTFOLIO = {
         { token: "--swatch-gray", name: "Gray", hex: "#62645C", note: "서브 컬러" },
       ],
       mood: [
-        { src: "", slot: "Look 1 무드 이미지 1", ratio: "3/4" },
+        { src: "", video: "images/look1/mood/mood-1.mp4", slot: "Look 1 무드 이미지 1", ratio: "834/1112", alt: "Look 1 무드 영상, 흑백 시네마틱 필름" },
         { src: "", slot: "Look 1 무드 이미지 2", ratio: "4/5" },
         { src: "", slot: "Look 1 무드 이미지 3", ratio: "1/1" },
         { src: "", slot: "Look 1 무드 이미지 4", ratio: "3/4" },

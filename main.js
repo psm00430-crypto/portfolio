@@ -172,6 +172,7 @@
 
   ScrollTrigger.sort();
   addEventListener('load', () => ScrollTrigger.refresh());
+  if (reduce) $$('.mood video').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
 
   /* ---------------- 클릭: 크게 보기 / 구간 이동 ---------------- */
   const lbx = $('.lbx');
@@ -180,7 +181,7 @@
     const d = R.lbx[k];
     const r = window.renderRatio((d.item && d.item.ratio) || '2/3');
     $('.lbx-inner').style.width = `min(86vw, calc(78svh * ${r.toFixed(4)}))`;
-    $('.lbx-inner').innerHTML = window.renderMedia(d.item, { slot: d.item.slot || d.caption });
+    $('.lbx-inner').innerHTML = window.renderMedia(d.item, { slot: d.item.slot || d.caption, player: true });
     $('.lbx-cap').textContent = d.caption;
     lastFocus = document.activeElement;
     lbx.hidden = false;
@@ -191,10 +192,11 @@
   const closeLbx = () => {
     if (lbx.hidden) return;
     lbx.classList.remove('open');
-    setTimeout(() => { lbx.hidden = true; }, 300);
+    $$('.lbx video').forEach((v) => v.pause());
+    setTimeout(() => { lbx.hidden = true; $('.lbx-inner').innerHTML = ''; }, 300);
     lastFocus && lastFocus.focus();
   };
-  lbx.addEventListener('click', closeLbx);
+  lbx.addEventListener('click', (e) => { if (!e.target.closest('video')) closeLbx(); });
   addEventListener('keydown', (e) => e.key === 'Escape' && closeLbx());
   document.addEventListener('click', (e) => {
     const t = e.target.closest('[data-lbx], [data-anchor]');
@@ -260,7 +262,7 @@
 
   /* 사진: 올리면 확대되며 커서 쪽으로 살짝 움직이고, 재단선이 벌어지고, 같은 묶음의 다른 사진은 흐려짐 */
   $$('.look, .runway-row figure, .about-photo, .dev-panel, .tl-card .crop, .swatch, .mood-item').forEach((fig) => {
-    const img = $('.media > img', fig);
+    const img = $('.media > img, .media > video', fig);
     const group = fig.closest('.lb-grid, .runway-row, .fabric-grid, .dev-track, .mood, .timeline');
     const o = { duration: 0.9, ease: 'power3' };
     const ix = img && gsap.quickTo(img, 'xPercent', o), iy = img && gsap.quickTo(img, 'yPercent', o);
