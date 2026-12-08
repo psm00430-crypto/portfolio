@@ -68,7 +68,7 @@ window.PORTFOLIO = {
         { src: "", video: "images/look1/mood/mood-2.mp4", slot: "Look 1 무드 이미지 2", ratio: "834/1112", alt: "Look 1 무드 영상, 접사 촬영" },
         { src: "", video: "images/look1/mood/mood-3.mp4", slot: "Look 1 무드 이미지 3", ratio: "1/1", alt: "Look 1 무드 영상, 고속 촬영" },
         { src: "", video: "images/look1/mood/mood-4.mp4", slot: "Look 1 무드 이미지 4", ratio: "834/1112", alt: "Look 1 무드 영상, 어두운 흑백 필름" },
-        { src: "", slot: "Look 1 무드 이미지 5", ratio: "4/3" },
+        { src: "", video: "images/look1/mood/mood-5.mp4", slot: "Look 1 무드 이미지 5", ratio: "1112/834", alt: "Look 1 무드 영상, 흰 바탕 키네틱 타이포그래피" },
         { src: "", slot: "Look 1 무드 이미지 6", ratio: "2/3" },
       ],
       fabrics: [
