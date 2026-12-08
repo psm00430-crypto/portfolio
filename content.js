@@ -72,9 +72,9 @@ window.PORTFOLIO = {
         { src: "", slot: "Look 1 무드 이미지 6", ratio: "2/3" },
       ],
       fabrics: [
-        { src: "", name: "Nylon", note: "메인 원단, 아우터와 팬츠" },
-        { src: "", name: "Organza", note: "플리츠를 잡아 볼륨 안쪽에 넣음" },
-        { src: "", name: "Zipper", note: "감정을 여닫는 장치이자 볼륨을 받치는 구조" },
+        { src: "images/look1/fabric/nylon.jpg", name: "Nylon", note: "메인 원단, 아우터와 팬츠", alt: "검정 나일론 원단" },
+        { src: "images/look1/fabric/organza.jpg", name: "Organza", note: "플리츠를 잡아 볼륨 안쪽에 넣음", alt: "검정 오간자 원단" },
+        { src: "images/look1/fabric/zipper.jpg", name: "Zipper", note: "감정을 여닫는 장치이자 볼륨을 받치는 구조", alt: "검정 지퍼" },
       ],
       devText:
         "곪아 부푼 듯한 볼록한 형태를 옷 곳곳에 배치해, 억눌린 감정이 여기저기서 부풀어 오르는 긴장감을 만들었다. 옷을 안과 밖의 경계로 삼아, 곪아 있는 내부와 터져 나온 외부를 한 벌 안에 함께 담았다.",
@@ -174,9 +174,9 @@ window.PORTFOLIO = {
     { title: "Look 1, 부정", category: "졸업작품", year: "2026", src: "images/look1/01.jpg", ratio: "2/3", anchor: "look-1" },
     { title: "Look 2, 긍정", category: "졸업작품", year: "2026", src: "images/look2/01.jpg", ratio: "2/3", anchor: "look-2" },
     { title: "2026 졸업패션쇼 런웨이", category: "런웨이", year: "2026", src: "images/runway/03.jpg", ratio: "2/3", anchor: "runway" },
-    { title: "NFC 초대장과 좌석 조회 웹사이트", category: "홍보, 웹", year: "2026", src: "", ratio: "4/3", slot: "웹사이트 화면 캡처" },
+    { title: "NFC 초대장과 좌석 조회 웹사이트", category: "홍보, 웹", year: "2026", src: "images/works/nfc-site.jpg", ratio: "776/1800", slot: "웹사이트 화면 캡처", alt: "SPECTRUM 초대장 웹사이트 첫 화면", url: "https://knu-fashion-show.netlify.app/#home" },
     { title: "패션영상, K패션프레젠테이션 특선", category: "영상", year: "2026", src: "", ratio: "16/9", slot: "영상 스틸 컷" },
-    { title: "Beyond the Fashion 포스터와 배너", category: "전시 그래픽", year: "2026", src: "", ratio: "2/3", slot: "포스터 이미지" },
+    { title: "Beyond the Fashion 포스터와 배너", category: "전시 그래픽", year: "2026", src: "images/works/beyond-poster.jpg", ratio: "1414/2000", slot: "포스터 이미지", alt: "Beyond the Fashion 전시 포스터, 대구 FXCO 101, 2026.10.19 ~ 10.24" },
     { title: "이전 작업", category: "아카이브", year: "(작성 예정)", src: "", ratio: "4/5", slot: "이전 작업 사진" },
   ],
 

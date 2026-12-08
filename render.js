@@ -184,6 +184,7 @@
         <ul class="index-list" role="list">
           ${w.map((x, i) => {
             const attr = x.anchor ? `href="#${esc(x.anchor)}" data-anchor="${esc(x.anchor)}" data-cursor="이동"`
+              : x.url ? `href="${esc(x.url)}" target="_blank" rel="noopener" data-cursor="열기" aria-label="${esc(x.title)}, 새 창에서 사이트 열기"`
               : `href="#" role="button" data-lbx="${reg(x, x.title)}" data-cursor="보기"`;
             return `
             <li><a class="index-row" data-i="${i}" ${attr}>
