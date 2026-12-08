@@ -60,8 +60,8 @@ window.PORTFOLIO = {
       concept:
         "사회 안에서 우리는 부정적인 감정을 바로 드러내지 않는다. 드러내지 못한 감정은 안에 쌓여 곪다가 언젠가 터져 나오고, 내면을 검게 물들인다. 곪아 있는 동안에는 의지로 표정을 감출 수 있지만, 한 번 터지고 나면 그 틈으로 결국 본래의 민낯이 드러난다.",
       palette: [
-        { token: "--swatch-black", name: "Black", note: "메인 컬러" },
-        { token: "--swatch-gray", name: "Gray", note: "서브 컬러" },
+        { token: "--swatch-black", name: "Black", hex: "#0D1012", note: "메인 컬러" },
+        { token: "--swatch-gray", name: "Gray", hex: "#62645C", note: "서브 컬러" },
       ],
       mood: [
         { src: "", slot: "Look 1 무드 이미지 1", ratio: "3/4" },
@@ -111,7 +111,7 @@ window.PORTFOLIO = {
       concept:
         "긍정적인 감정은 밖으로 드러날 때 자연스럽게 타인에게 가 닿고, 있는 그대로의 내면을 마주하게 한다. 하지만 나는 누군가를 돕고 싶어도 오지랖으로 보일까 망설이다 쉽게 나서지 못한다. 그래서 나에게 긍정은 평소에는 꽁꽁 감춰 두지만, 드러나는 순간 맑은 내면이 고스란히 보이는 감정이다.",
       palette: [
-        { token: "--swatch-white", name: "White", note: "한 가지 색으로 깨끗하고 순수한 인상" },
+        { token: "--swatch-white", name: "White", hex: "#F8FBFC", note: "한 가지 색으로 깨끗하고 순수한 인상" },
       ],
       mood: [
         { src: "", slot: "Look 2 무드 이미지 1", ratio: "4/5" },

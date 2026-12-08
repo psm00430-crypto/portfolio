@@ -63,7 +63,7 @@
         </div>
         <div class="stripes">${c.palette.map((p) => `
           <div class="stripe" style="--c:var(${esc(p.token)})">
-            <span class="stripe-name">${esc(p.name)}</span><span class="stripe-note">${esc(p.note)}</span>
+            <span class="stripe-name">${esc(p.name)}</span>${p.hex ? `<span class="stripe-hex">${esc(p.hex)}</span>` : ''}<span class="stripe-note">${esc(p.note)}</span>
           </div>`).join('')}
         </div>
       </section>
