@@ -69,7 +69,7 @@ window.PORTFOLIO = {
         { src: "", video: "images/look1/mood/mood-3.mp4", slot: "Look 1 무드 이미지 3", ratio: "1/1", alt: "Look 1 무드 영상, 고속 촬영" },
         { src: "", video: "images/look1/mood/mood-4.mp4", slot: "Look 1 무드 이미지 4", ratio: "834/1112", alt: "Look 1 무드 영상, 어두운 흑백 필름" },
         { src: "", video: "images/look1/mood/mood-5.mp4", slot: "Look 1 무드 이미지 5", ratio: "1112/834", alt: "Look 1 무드 영상, 흰 바탕 키네틱 타이포그래피" },
-        { src: "", slot: "Look 1 무드 이미지 6", ratio: "2/3" },
+        { src: "", video: "images/look1/mood/mood-6.mp4", slot: "Look 1 무드 이미지 6", ratio: "834/1112", alt: "Look 1 무드 영상, 유리 비커 접사" },
       ],
       fabrics: [
         { src: "images/look1/fabric/nylon.jpg", name: "Nylon", note: "메인 원단, 아우터와 팬츠", alt: "검정 나일론 원단" },
