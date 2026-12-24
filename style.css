@@ -134,6 +134,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-focus); o
 .kw-n { display: inline-block; min-width: 1.6em; color: var(--color-muted); font-family: var(--font-body); font-size: var(--text-sm); font-weight: 500; vertical-align: middle; font-variant-numeric: tabular-nums; }
 .col-concept { grid-column: 2; align-self: end; justify-self: start; max-width: 30em; color: var(--color-ink-2); position: relative; }
 
+/* Look 1 연기, Look 2 빛: 글과 사진 뒤에 고정된 배경 (움직임과 색은 flow.js) */
+.flow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; filter: blur(2.5px); }
+.flow--light { filter: blur(0.8px); opacity: 0.75; } /* opacity: Look 2 빛의 불투명도 */
+.has-flow :is(.col-intro, .dev, .lb-hero) { background: none; }
+
 /* 4. mood */
 .mood { position: relative; height: 230svh; }
 .mood-head { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: var(--space-md); position: sticky; z-index: var(--z-raised); pointer-events: none; }
@@ -220,8 +225,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-focus); o
 .index-row:hover .ir-title, .index-row:focus-visible .ir-title { transform: translateX(var(--space-lg)); }
 .index-list:hover .index-row:not(:hover) > * { opacity: 0.3; }
 .cards { margin-top: var(--section-gap); }
-.card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3xl) var(--gap-columns); margin-top: var(--space-2xl); align-items: start; }
-.card:nth-child(3n+2) { margin-top: var(--space-3xl); }
+.card-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3xl) var(--gap-columns); margin-top: var(--space-2xl); align-items: start; }
+.card:nth-child(2n) { margin-top: var(--space-3xl); }
 .card-hit { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; transform-style: preserve-3d; will-change: transform; }
 .card-hit:active { opacity: 0.85; }
 .media > video { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -321,8 +326,6 @@ html:not(.js) .kw { position: static; }
   .index-row { grid-template-columns: minmax(0, 2rem) minmax(0, 1fr) minmax(0, 4rem); }
   .ir-cat { display: none; }
   .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .card:nth-child(3n+2) { margin-top: 0; }
-  .card:nth-child(2n) { margin-top: var(--space-3xl); }
   .record-table thead { display: none; }
   .record-table tr { display: grid; grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr); grid-template-areas: "date what" "kind note"; column-gap: var(--space-md); row-gap: var(--space-3xs); padding: var(--space-md) 0; border-bottom: var(--rule-hair) solid var(--color-band-rule); }
   .record-table td { padding: 0; border-bottom: 0; }

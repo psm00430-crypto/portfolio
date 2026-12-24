@@ -137,7 +137,7 @@
     };
 
     const w = P.works;
-    const selected = P.collections.flatMap((c) => c.looks.slice(1, 4).map((l, i) => ({ l, c, n: i + 2 })));
+    const selected = P.collections.flatMap((c) => c.looks.slice(1, 5).map((l, i) => ({ l, c, n: i + 2 })));
 
     const html = `
     <section class="intro proof" id="top" data-label="Intro">
@@ -210,7 +210,7 @@
           <div class="card-grid">
             ${selected.map(({ l, c, n }) => `
             <figure class="card crop">
-              <button type="button" class="card-hit" data-tilt data-cursor="크게" data-lbx="${reg(l, `${c.title}, ${c.titleKo}`)}" aria-label="${esc(c.title)} 사진 크게 보기">
+              <button type="button" class="card-hit" data-tilt data-cursor="크게" data-lbx="${reg(l, `${c.title}, ${c.titleKo}`)}" aria-label="${esc(l.alt || c.title)} 사진 크게 보기">
                 <span class="card-img">${media(l)}</span>
               </button>
               <figcaption class="card-cap"><b>${esc(c.title)}</b><span>Look ${esc(c.number)}</span></figcaption>

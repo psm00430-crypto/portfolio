@@ -170,6 +170,7 @@
     onToggle: (self) => { inZone = self.isActive; syncCursor(); },
   });
 
+  if (!reduce && window.initFlows) window.initFlows(); // Look 1 연기, Look 2 빛 배경 (flow.js)
   ScrollTrigger.sort();
   addEventListener('load', () => ScrollTrigger.refresh());
   if (reduce) $$('.mood video').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
