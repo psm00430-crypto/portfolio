@@ -179,6 +179,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-focus); o
 .dev-bar i { display: block; height: 100%; background: var(--color-accent); transform-origin: left; transform: scaleX(0); }
 
 /* 7. making */
+/* 가봉: 배경이 투명한 사진을 상자 없이 한 바닥선 위에 나란히 세움 */
+.toiles { padding-block: var(--section-gap-l) var(--section-gap); }
+.toile-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: var(--space-2xl); margin-top: var(--space-xl); }
+.toile .media { background: none; margin-bottom: -15%; } /* 사진 아래 여백만큼 당겨 발이 바닥선에 닿게 함 */
+.toile figcaption { border-top: var(--rule-hair) solid var(--color-ink); padding-top: var(--space-sm); text-align: center; font-weight: 500; }
+.toile-row.has-hot .toile:not(.is-hot) .media { opacity: 0.35; }
+.lbx .media:has(img[src*="/dev/toile"]) { background: var(--color-paper-hi); }
+
 .process { padding-block: var(--section-gap-l) var(--section-gap); }
 .process-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-lg); }
 .timeline { position: relative; max-width: 68rem; margin: var(--space-3xl) auto 0; }
@@ -326,6 +334,7 @@ html:not(.js) .kw { position: static; }
   .index-row { grid-template-columns: minmax(0, 2rem) minmax(0, 1fr) minmax(0, 4rem); }
   .ir-cat { display: none; }
   .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .toile-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .record-table thead { display: none; }
   .record-table tr { display: grid; grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr); grid-template-areas: "date what" "kind note"; column-gap: var(--space-md); row-gap: var(--space-3xs); padding: var(--space-md) 0; border-bottom: var(--rule-hair) solid var(--color-band-rule); }
   .record-table td { padding: 0; border-bottom: 0; }

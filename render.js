@@ -101,7 +101,20 @@
         </div>
         <div class="dev-bar" aria-hidden="true"><i></i></div>
       </section>
-
+${c.toiles && c.toiles.length ? `
+      <section class="toiles container" data-label="Look ${esc(c.number)} 가봉">
+        <div class="split-head">
+          <h3 class="sec-title">Toile</h3>
+          <p class="meta">Look ${esc(c.number)} 가봉, 누르면 크게 볼 수 있습니다</p>
+        </div>
+        <div class="toile-row">${c.toiles.map((d) => `
+          <figure class="toile">
+            <button type="button" class="card-hit" data-lbx="${reg(d, `Look ${c.number}, ${d.caption}`)}" data-cursor="크게" aria-label="${esc(d.alt || d.caption)} 크게 보기">${media({ ...d, ratio: '1/2' })}</button>
+            <figcaption>${esc(d.caption)}</figcaption>
+          </figure>`).join('')}
+        </div>
+      </section>
+` : ''}
       <section class="process container" data-label="Look ${esc(c.number)} 제작 과정">
         <div class="process-head">
           <h3 class="sec-title">Making</h3>

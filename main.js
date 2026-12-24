@@ -105,6 +105,11 @@
       });
     });
 
+    /* 가봉: 네 방향이 차례로 바닥선 위에 섬 */
+    $$('.toile-row').forEach((row) => {
+      gsap.from($$('.toile .card-hit', row), { y: 60, opacity: 0, stagger: 0.14, duration: 1.3, ease, scrollTrigger: { trigger: row, start: 'top 75%' } });
+    });
+
     /* 7. 제작 과정: 타임라인 선 */
     $$('.process').forEach((sec) => {
       gsap.from($$('.process-head > *', sec), { opacity: 0, y: 40, stagger: 0.1, duration: 1.1, ease, scrollTrigger: { trigger: sec, start: 'top 75%' } });
@@ -262,9 +267,9 @@
   });
 
   /* 사진: 올리면 확대되며 커서 쪽으로 살짝 움직이고, 재단선이 벌어지고, 같은 묶음의 다른 사진은 흐려짐 */
-  $$('.look, .runway-row figure, .about-photo, .dev-panel, .tl-card .crop, .swatch, .mood-item').forEach((fig) => {
+  $$('.look, .runway-row figure, .about-photo, .dev-panel, .tl-card .crop, .swatch, .mood-item, .toile').forEach((fig) => {
     const img = $('.media > img, .media > video', fig);
-    const group = fig.closest('.lb-grid, .runway-row, .fabric-grid, .dev-track, .mood, .timeline');
+    const group = fig.closest('.lb-grid, .runway-row, .fabric-grid, .dev-track, .mood, .timeline, .toile-row');
     const o = { duration: 0.9, ease: 'power3' };
     const ix = img && gsap.quickTo(img, 'xPercent', o), iy = img && gsap.quickTo(img, 'yPercent', o);
     fig.addEventListener('mouseenter', () => {

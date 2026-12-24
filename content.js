@@ -114,26 +114,33 @@ window.PORTFOLIO = {
         { token: "--swatch-white", name: "White", hex: "#F8FBFC", note: "한 가지 색으로 깨끗하고 순수한 인상" },
       ],
       mood: [
-        { src: "", slot: "Look 2 무드 이미지 1", ratio: "4/5" },
-        { src: "", slot: "Look 2 무드 이미지 2", ratio: "3/4" },
-        { src: "", slot: "Look 2 무드 이미지 3", ratio: "4/3" },
-        { src: "", slot: "Look 2 무드 이미지 4", ratio: "1/1" },
-        { src: "", slot: "Look 2 무드 이미지 5", ratio: "3/4" },
-        { src: "", slot: "Look 2 무드 이미지 6", ratio: "2/3" },
+        { src: "images/look2/mood/mood-1.webp", slot: "Look 2 무드 이미지 1", ratio: "1462/1836", alt: "Look 2 무드 이미지, 빛이 새어 나오는 흰 곡면" },
+        { src: "images/look2/mood/mood-2.jpg", slot: "Look 2 무드 이미지 2", ratio: "1411/2000", alt: "Look 2 무드 이미지, 겹쳐 흐르는 흰 천의 주름" },
+        { src: "images/look2/mood/mood-3.jpg", slot: "Look 2 무드 이미지 3", ratio: "16/9", alt: "Look 2 무드 이미지, 은은한 빛이 도는 흰 곡선 공간" },
+        { src: "images/look2/mood/mood-4.jpg", slot: "Look 2 무드 이미지 4", ratio: "1/1", alt: "Look 2 무드 이미지, 안쪽이 들여다보이는 흰 원형 조형물" },
+        { src: "images/look2/mood/mood-5.jpg", slot: "Look 2 무드 이미지 5", ratio: "3/4", alt: "Look 2 무드 이미지, 빛이 비치는 얇은 직물 구조" },
+        { src: "images/look2/mood/mood-6.jpg", slot: "Look 2 무드 이미지 6", ratio: "1331/2000", alt: "Look 2 무드 이미지, 속이 비치는 흰 오간자" },
       ],
       fabrics: [
-        { src: "", name: "Nylon", note: "메인 원단, 흰색 한 가지로 사용" },
-        { src: "", name: "Zipper", note: "열자마자 맨살이 드러나는 여밈" },
+        { src: "images/look2/fabric/nylon.jpg", name: "Nylon", note: "메인 원단, 흰색 한 가지로 사용", alt: "흰색 나일론 원단" },
+        { src: "images/look2/fabric/zipper.jpg", name: "Zipper", note: "열자마자 맨살이 드러나는 여밈", alt: "흰색 지퍼" },
       ],
       devText:
         "선뜻 나서지 못하는 내 모습처럼, 몸을 구조적으로 감싸고 여러 겹으로 내면을 숨겼다. 지퍼를 열면 이너 없이 곧바로 맨살이 드러나게 해, 숨김없이 마주하는 순수한 내면을 표현했다.",
       sketches: [
         { src: "", caption: "스케치 1", kind: "Sketch", ratio: "3/4" },
         { src: "", caption: "스케치 2", kind: "Sketch", ratio: "3/4" },
-        { src: "", caption: "디자인 일러스트 1", kind: "Illustration", ratio: "3/4" },
+        { src: "images/look2/dev/illust.webp", caption: "디자인 일러스트 1", kind: "Illustration", ratio: "3/4", alt: "Look 2 디자인 일러스트" },
         { src: "", caption: "디자인 일러스트 2", kind: "Illustration", ratio: "3/4" },
       ],
-      flats: { src: "", caption: "도식화", kind: "Flat", ratio: "16/9" },
+      flats: { src: "images/look2/dev/flat.webp", caption: "도식화", kind: "Flat", ratio: "3/4", alt: "Look 2 앞뒤 도식화" },
+      // 가봉 사진: 디자인 전개 다음에 따로 나오는 구간. 배경이 투명한 사진이 어울림
+      toiles: [
+        { src: "images/look2/dev/toile-front.webp", caption: "가봉 정면", kind: "Toile", ratio: "1414/2000", alt: "Look 2 가봉 착장 정면" },
+        { src: "images/look2/dev/toile-side-1.webp", caption: "가봉 측면 1", kind: "Toile", ratio: "1414/2000", alt: "Look 2 가봉 착장 측면" },
+        { src: "images/look2/dev/toile-side-2.webp", caption: "가봉 측면 2", kind: "Toile", ratio: "1414/2000", alt: "Look 2 가봉 착장 반대쪽 측면" },
+        { src: "images/look2/dev/toile-back.webp", caption: "가봉 후면", kind: "Toile", ratio: "1414/2000", alt: "Look 2 가봉 착장 후면" },
+      ],
       process: [
         { src: "", step: "입체 패턴 설계", text: "재킷을 평면이 아닌 입체적인 구조로 만들기 위해, 안쪽으로 이어지는 패턴과 바깥쪽으로 이어지는 패턴을 함께 짜서 옷이 더 구조적으로 보이도록 했다." },
         { src: "", step: "절개선과 콘실 지퍼", text: "절개된 부분마다 콘실 지퍼를 달아, 입는 사람의 느낌에 맞춰 여닫으며 형태를 조절할 수 있게 했다." },
