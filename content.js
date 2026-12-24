@@ -81,10 +81,17 @@ window.PORTFOLIO = {
       sketches: [
         { src: "", caption: "스케치 1", kind: "Sketch", ratio: "3/4" },
         { src: "", caption: "스케치 2", kind: "Sketch", ratio: "3/4" },
-        { src: "", caption: "디자인 일러스트 1", kind: "Illustration", ratio: "3/4" },
+        { src: "images/look1/dev/illust.webp", caption: "디자인 일러스트 1", kind: "Illustration", ratio: "3/4", alt: "Look 1 디자인 일러스트" },
         { src: "", caption: "디자인 일러스트 2", kind: "Illustration", ratio: "3/4" },
       ],
-      flats: { src: "", caption: "도식화, 아우터와 팬츠", kind: "Flat", ratio: "16/9" },
+      flats: { src: "images/look1/dev/flat.webp", caption: "도식화, 아우터와 팬츠", kind: "Flat", ratio: "3/4", alt: "Look 1 앞뒤 도식화" },
+      // 가봉 사진: 디자인 전개 다음에 따로 나오는 구간. 배경이 투명한 사진이 어울림
+      toiles: [
+        { src: "images/look1/dev/toile-front.webp", caption: "가봉 정면", kind: "Toile", ratio: "1414/2000", alt: "Look 1 가봉 착장 정면" },
+        { src: "images/look1/dev/toile-side-1.webp", caption: "가봉 측면 1", kind: "Toile", ratio: "1414/2000", alt: "Look 1 가봉 착장 측면" },
+        { src: "images/look1/dev/toile-side-2.webp", caption: "가봉 측면 2", kind: "Toile", ratio: "1414/2000", alt: "Look 1 가봉 착장 반대쪽 측면" },
+        { src: "images/look1/dev/toile-back.webp", caption: "가봉 후면", kind: "Toile", ratio: "1414/2000", alt: "Look 1 가봉 착장 후면" },
+      ],
       process: [
         { src: "", step: "1차 시도, 플리츠", text: "처음에는 플리츠를 접어 부푼 형태를 만들려 했지만, 원하는 만큼의 입체감이 나오지 않았다." },
         { src: "", step: "패턴 지름 8cm 확장", text: "볼록한 부분의 패턴을 실제 봉제 크기보다 지름 8cm 크게 잡아 부풀어 오를 여유를 만들었다." },
