@@ -153,16 +153,20 @@ ${c.toiles && c.toiles.length ? `
     const selected = P.collections.flatMap((c) => c.looks.slice(1, 5).map((l, i) => ({ l, c, n: i + 2 })));
 
     const html = `
-    <section class="intro proof" id="top" data-label="Intro">
-      <div class="intro-inner container">
-        <div class="wordmark">
-          <h1 class="intro-name"><span class="visually-hidden">${esc(P.nameKo)}, </span>${chars(P.name)}</h1>
-        </div>
-        <div class="intro-foot">
-          <p class="intro-sub">${esc(P.statement)}</p>
-          <p class="intro-meta">${esc(P.nameKo)}<br>${esc(P.role)}, ${esc(P.focus)}<br>${esc(P.school)}</p>
+    <section class="sketch" id="top" data-label="Intro">
+      <img class="sketch-still" src="images/sketch/l/148.jpg" alt="박상민의 Look 1 연필 스케치, 부푼 볼륨의 크롭 아우터와 팬츠를 입은 전신" width="1000" height="1080">
+      <canvas class="sketch-canvas" aria-hidden="true"></canvas>
+      <div class="sketch-inner container">
+        <h1 class="sketch-h1"><span class="visually-hidden">${esc(P.nameKo)}, ${esc(P.name)}</span>
+          <svg class="sketch-name" aria-hidden="true" focusable="false">${String(P.name).split(' ').map((w, i) => `<text x="0" y="${(0.8 + i * 0.94).toFixed(2)}em">${[...w].map((c) => `<tspan>${esc(c)}</tspan>`).join('')}</text>`).join('')}</svg>
+        </h1>
+        <div class="sketch-foot">
+          <p class="sketch-ko">${esc(P.nameKo)}</p>
+          <p class="sketch-sub">${esc(P.statement)}</p>
+          <p class="sketch-meta">${esc(P.role)}, ${esc(P.focus)}<br>${esc(P.school)}</p>
         </div>
       </div>
+      <p class="sketch-cue">스크롤하면 스케치가 그려집니다</p>
     </section>
 
     <section class="about container" data-label="소개">

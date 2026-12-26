@@ -25,20 +25,11 @@
     scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: 0.3 },
   });
 
+  /* 1. 히어로: 스케치가 그려지고 실사로 바뀌어 걸어나옴 (hero.js) */
+  window.initSketch({ reduce });
+
   if (!reduce) {
     const ease = 'expo.out';
-    /* 1. Intro: 이름이 올라옴, 스크롤하면 글자가 터져 흩어짐 */
-    gsap.from($$('.intro-name .ci'), { yPercent: 105, duration: 1.2, ease, stagger: 0.04, delay: 0.2 });
-    gsap.from('.intro-foot > *', { opacity: 0, y: 16, duration: 1, delay: 1, stagger: 0.1 });
-    gsap.timeline({ scrollTrigger: { trigger: '.intro', start: 'top top', end: '+=110%', scrub: 1, pin: true } })
-      .to($$('.intro-name .ch'), {
-        y: () => gsap.utils.random(-0.6, 0.6) * innerHeight,
-        x: () => gsap.utils.random(-0.25, 0.25) * innerWidth,
-        rotate: () => gsap.utils.random(-50, 50),
-        opacity: 0, ease: 'power2.in', stagger: { each: 0.02, from: 'center' },
-      }, 0)
-      .to('.intro-foot', { opacity: 0, y: -40 }, 0);
-
     /* 2. 소개: 사진이 아래에서 드러남 */
     const aboutST = { trigger: '.about', start: 'top 85%', end: 'top 20%', scrub: 1 };
     gsap.fromTo('.about-photo .media', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: aboutST });

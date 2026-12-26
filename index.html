@@ -8,7 +8,7 @@
   <script>document.documentElement.classList.add('js');</script>
   <link href="fonts/google.css" rel="stylesheet">
   <link href="fonts/pretendard.css" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=25">
+  <link rel="stylesheet" href="style.css?v=27">
 </head>
 <body>
   <header class="hdr">
@@ -19,16 +19,20 @@
   </header>
 
   <main id="app"><!--app:start-->
-    <section class="intro proof" id="top" data-label="Intro">
-      <div class="intro-inner container">
-        <div class="wordmark">
-          <h1 class="intro-name"><span class="visually-hidden">박상민, </span><span class="w"><span class="ch"><span class="ci">P</span></span><span class="ch"><span class="ci">a</span></span><span class="ch"><span class="ci">r</span></span><span class="ch"><span class="ci">k</span></span></span> <span class="w"><span class="ch"><span class="ci">S</span></span><span class="ch"><span class="ci">a</span></span><span class="ch"><span class="ci">n</span></span><span class="ch"><span class="ci">g</span></span><span class="ch"><span class="ci">m</span></span><span class="ch"><span class="ci">i</span></span><span class="ch"><span class="ci">n</span></span></span></h1>
-        </div>
-        <div class="intro-foot">
-          <p class="intro-sub">옷은 신체를 감싸는 가장 가까운 경계이자, 감정을 구조로 번역하는 매체라고 생각합니다.</p>
-          <p class="intro-meta">박상민<br>패션 디자이너, 남성복, 유니섹스<br>경북대학교 패션디자인학과</p>
+    <section class="sketch" id="top" data-label="Intro">
+      <img class="sketch-still" src="images/sketch/l/148.jpg" alt="박상민의 Look 1 연필 스케치, 부푼 볼륨의 크롭 아우터와 팬츠를 입은 전신" width="1000" height="1080">
+      <canvas class="sketch-canvas" aria-hidden="true"></canvas>
+      <div class="sketch-inner container">
+        <h1 class="sketch-h1"><span class="visually-hidden">박상민, Park Sangmin</span>
+          <svg class="sketch-name" aria-hidden="true" focusable="false"><text x="0" y="0.80em"><tspan>P</tspan><tspan>a</tspan><tspan>r</tspan><tspan>k</tspan></text><text x="0" y="1.74em"><tspan>S</tspan><tspan>a</tspan><tspan>n</tspan><tspan>g</tspan><tspan>m</tspan><tspan>i</tspan><tspan>n</tspan></text></svg>
+        </h1>
+        <div class="sketch-foot">
+          <p class="sketch-ko">박상민</p>
+          <p class="sketch-sub">옷은 신체를 감싸는 가장 가까운 경계이자, 감정을 구조로 번역하는 매체라고 생각합니다.</p>
+          <p class="sketch-meta">패션 디자이너, 남성복, 유니섹스<br>경북대학교 패션디자인학과</p>
         </div>
       </div>
+      <p class="sketch-cue">스크롤하면 스케치가 그려집니다</p>
     </section>
 
     <section class="about container" data-label="소개">
@@ -633,8 +637,9 @@
   <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="content.js?v=35"></script>
   <script src="private.js" onerror="this.remove()"></script>
-  <script src="render.js?v=25"></script>
+  <script src="render.js?v=26"></script>
+  <script src="hero.js?v=1"></script>
   <script src="flow.js?v=1"></script>
-  <script src="main.js?v=25"></script>
+  <script src="main.js?v=26"></script>
 </body>
 </html>

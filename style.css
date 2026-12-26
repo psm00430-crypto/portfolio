@@ -1,5 +1,5 @@
 /* Hallmark · shape: kept (scroll story, 2 looks) · genre: editorial · theme: Studio (deal 3/3, seed fashion-graduate-portfolio-two-998d·4e2a61de·2026-12-06·r0) · redesign: restyle
- * hero: Stage · nav: wordmark, live section name, one link · footer: a closing line inside the contact band · imagery: photographs (the user's lookbook and runway) · signature: the name set huge on the proof grid, blown apart on scroll
+ * hero: Stage · nav: wordmark, live section name, one link · footer: a closing line inside the contact band · imagery: photographs (the user's lookbook and runway) · signature: the pencil sketch that draws itself on scroll, turns real and walks out
  * axes: light/roman-serif/warm · posture: restrained · contrast: pass · fold: pass · job: hire · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, many slots still wait for the designer's sketches and swatches; the two looks and the runway carry the page in real photographs meanwhile */
 /* Hallmark · waive 68 · twenty-odd empty data-slot boxes for sketches, swatches, mood and process · the user asked to keep every slot open to fill later */
@@ -8,7 +8,7 @@
 /* Hallmark · waive 22 · zero-chroma greys on the intro and the contact band · the designer asked for an achromatic first and last screen */
 /* Hallmark · dropped https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js, https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js · the same GSAP 3.13.0 files now load from vendor/ so the site runs offline */
 /* Hallmark · answered F18 · slots fill from content.js through render.js, so the hallmarkSlots script is not needed */
-@import url("./tokens.css?v=18");
+@import url("./tokens.css?v=19");
 @import url("./base.css?v=18");
 
 body { word-break: keep-all; }
@@ -49,8 +49,6 @@ ol, ul { list-style: none; margin: 0; padding: 0; }
 .swatch figcaption { transition: color var(--dur-short) var(--ease-out); }
 .look.is-hot figcaption { color: var(--color-ink); }
 
-/* the proof ground: dot grid and grain, hero only */
-.proof { background-image: var(--grain), radial-gradient(circle at 1px 1px, var(--color-dot) 1px, transparent 1.4px); background-size: 160px 160px, 24px 24px; }
 
 /* printed controls */
 .btn {
@@ -83,21 +81,52 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-focus); o
 .hdr-progress { position: absolute; left: 0; bottom: 0; height: 1px; width: 100%; }
 .hdr-progress i { display: block; height: 100%; background: var(--color-paper-hi); transform-origin: left; transform: scaleX(0); }
 
-/* 1. intro, achromatic */
-.intro {
-  min-height: 100svh; display: flex; align-items: center; position: relative; overflow: clip;
-  --color-paper: var(--mono-paper); --color-paper-2: var(--mono-paper-2); --color-paper-3: var(--mono-paper-3);
-  --color-ink: var(--mono-ink); --color-ink-2: var(--mono-ink-2); --color-muted: var(--mono-muted); --color-focus: var(--mono-ink);
-  --color-accent: var(--mono-ink); --color-accent-ink: var(--mono-paper);
-  --color-dot: color-mix(in oklab, var(--mono-ink) 18%, transparent); --color-mark: color-mix(in oklab, var(--mono-ink) 72%, transparent);
-  background-color: var(--color-paper); color: var(--color-ink);
+/* 1. 스케치 히어로 */
+.sketch {
+  --color-paper: var(--sketch-paper); --color-ink: var(--sketch-ink); --color-muted: var(--sketch-muted);
+  position: relative; height: 100svh; overflow: clip; background: var(--color-paper); color: var(--color-ink);
 }
-.intro-inner { display: grid; gap: var(--space-2xl); padding-block: var(--space-3xl) var(--space-xl); }
-.wordmark { position: relative; }
-.intro-name { max-width: none; font-size: clamp(3.5rem, 13vw, 12.5rem); line-height: 1.1; letter-spacing: -0.03em; white-space: nowrap; position: relative; z-index: var(--z-raised); }
-.intro-foot { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "sub" "meta"; row-gap: var(--space-lg); justify-items: start; }
-.intro-sub { grid-area: sub; font-size: var(--text-lead); line-height: 1.45; max-width: 30ch; color: var(--color-ink); }
-.intro-meta { grid-area: meta; color: var(--color-muted); font-size: var(--text-sm); font-weight: 500; }
+.sketch-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+.sketch-still { position: absolute; top: 0; left: 77%; height: 100%; width: auto; max-width: none; transform: translateX(-53%); }
+.sketch.is-live .sketch-canvas { display: block; }
+.sketch.is-live .sketch-still { opacity: 0; }
+.sketch-inner { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: var(--space-xl); pointer-events: none; }
+.sketch-h1 { max-width: none; line-height: 1; letter-spacing: -0.03em; font-size: min(14.5vw, 15rem, 30svh); }
+.sketch-name { width: 100%; height: 2em; overflow: visible; fill: var(--color-ink); stroke: var(--color-ink); stroke-width: 1.2px; stroke-linejoin: round; }
+.sketch-name.is-split text:not(.sketch-letter) { visibility: hidden; }
+.sketch-letter { transform-box: fill-box; transform-origin: center; }
+.sketch-name tspan, .sketch-letter { --d: 0; stroke-dasharray: 9em 9em; stroke-dashoffset: calc(var(--d) * 9em); }
+.sketch-foot { display: grid; gap: var(--space-sm); max-width: 44vw; }
+.sketch-ko { font-family: var(--font-display); font-size: var(--text-2xl); line-height: 1.2; }
+.sketch-sub { font-size: var(--text-lead); line-height: 1.5; max-width: 30ch; }
+.sketch-meta { color: var(--color-muted); font-size: var(--text-sm); font-weight: 500; }
+.sketch-cue { position: absolute; left: 0; right: 0; bottom: var(--space-xl); text-align: center; color: var(--color-muted); font-size: var(--text-sm); font-weight: 500; }
+html:not(.js) .sketch-cue { display: none; }
+@media (max-width: 48rem), (max-aspect-ratio: 1/1) {
+  .sketch-still { left: 66%; top: 5%; height: 60%; }
+  .sketch-inner { justify-content: flex-end; gap: var(--space-md); padding-bottom: var(--space-lg); }
+  .sketch-h1 { font-size: min(19vw, 13svh); }
+  .sketch-foot { max-width: none; gap: var(--space-2xs); }
+  .sketch-sub { font-size: var(--text-md); }
+}
+@media (prefers-reduced-motion: reduce) { .sketch-cue { display: none; } }
+
+/* 소개는 걸어나오는 장면이 끝날 무렵 그 위로 올라옴 */
+.has-walk .about { position: relative; z-index: var(--z-base); margin-top: -100svh; background: var(--color-paper); box-shadow: 0 0 0 100vmax var(--color-paper); clip-path: inset(0 -100vmax); }
+
+/* 2. about */
+.about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl) var(--gap-columns); padding-block: var(--section-gap-l) var(--section-gap); align-items: start; }
+.about-photo { position: sticky; top: var(--space-3xl); }
+.about-text .sec-title { margin-bottom: var(--space-xl); }
+.about-lead p { font-size: var(--text-lead); line-height: 1.6; color: var(--color-ink-2); max-width: 36em; }
+.about-lead p + p { margin-top: var(--space-md); }
+.facts { margin: var(--space-2xl) 0 0; border-top: var(--rule-hair) solid var(--color-ink); }
+.fact { display: grid; grid-template-columns: minmax(0, 8rem) minmax(0, 1fr); gap: var(--space-md); padding: var(--space-md) 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
+.fact dt { color: var(--color-muted); font-size: var(--text-sm); font-weight: 500; }
+.fact dd { margin: 0; }
+
+/* 소개는 걸어나오는 장면이 끝날 무렵 그 위로 올라옴 */
+.has-walk .about { position: relative; z-index: var(--z-base); margin-top: -100svh; background: var(--color-paper); box-shadow: 0 0 0 100vmax var(--color-paper); clip-path: inset(0 -100vmax); }
 
 /* 2. about */
 .about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl) var(--gap-columns); padding-block: var(--section-gap-l) var(--section-gap); align-items: start; }
