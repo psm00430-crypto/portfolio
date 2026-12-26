@@ -86,12 +86,23 @@
     /* 6. 디자인 전개: 가로 스크롤 */
     $$('.dev').forEach((sec) => {
       const track = $('.dev-track', sec);
-      const dist = () => Math.max(0, track.scrollWidth - innerWidth);
+      const last = track.lastElementChild;
+      /* 옆으로 숨은 사진은 늦게 뜨므로, 구간이 가까워지면 미리 받아 둠 */
+      ScrollTrigger.create({
+        trigger: sec, start: 'top 300%', once: true,
+        onEnter: () => $$('img[loading]', track).forEach((im) => { im.loading = 'eager'; }),
+      });
+      /* 마지막 도식화가 화면 가운데에 오면 멈추고, HOLD(화면 높이의 배수)만큼 스크롤하는 동안 그대로 머묾 */
+      const HOLD = 1;
+      const hold = () => innerHeight * HOLD;
+      const dist = () => Math.max(1, track.scrollWidth - innerWidth
+        + Math.max(0, (innerWidth - last.offsetWidth) / 2 - parseFloat(getComputedStyle(track).paddingRight)));
+      const move = (p) => Math.min(1, p * (dist() + hold()) / dist());
       gsap.to(track, {
-        x: () => -dist(), ease: 'none',
+        x: () => -dist(), ease: move,
         scrollTrigger: {
-          trigger: sec, start: 'top top', end: () => '+=' + dist(), scrub: 1, pin: true, invalidateOnRefresh: true,
-          onUpdate: (self) => gsap.set($('.dev-bar i', sec), { scaleX: self.progress }),
+          trigger: sec, start: 'top top', end: () => '+=' + (dist() + hold()), scrub: 0.4, pin: true, invalidateOnRefresh: true,
+          onUpdate: (self) => gsap.set($('.dev-bar i', sec), { scaleX: move(self.progress) }),
         },
       });
     });

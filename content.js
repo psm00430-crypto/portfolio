@@ -79,10 +79,12 @@ window.PORTFOLIO = {
       devText:
         "곪아 부푼 듯한 볼록한 형태를 옷 곳곳에 배치해, 억눌린 감정이 여기저기서 부풀어 오르는 긴장감을 만들었다. 옷을 안과 밖의 경계로 삼아, 곪아 있는 내부와 터져 나온 외부를 한 벌 안에 함께 담았다.",
       sketches: [
-        { src: "", caption: "스케치 1", kind: "Sketch", ratio: "3/4" },
-        { src: "", caption: "스케치 2", kind: "Sketch", ratio: "3/4" },
-        { src: "images/look1/dev/illust.webp", caption: "디자인 일러스트 1", kind: "Illustration", ratio: "3/4", alt: "Look 1 디자인 일러스트" },
-        { src: "", caption: "디자인 일러스트 2", kind: "Illustration", ratio: "3/4" },
+        // 스케치 발전단계: 줄을 복사해 붙이면 칸이 늘어남
+        { src: "", caption: "스케치 발전단계 1", kind: "Sketch", ratio: "3/4" },
+        { src: "", caption: "스케치 발전단계 2", kind: "Sketch", ratio: "3/4" },
+        { src: "", caption: "스케치 발전단계 3", kind: "Sketch", ratio: "3/4" },
+        { src: "", caption: "스케치 발전단계 4", kind: "Sketch", ratio: "3/4" },
+        { src: "images/look1/dev/illust.webp", caption: "디자인 일러스트", kind: "Illustration", ratio: "3/4", alt: "Look 1 디자인 일러스트" },
       ],
       flats: { src: "images/look1/dev/flat.webp", caption: "도식화, 아우터와 팬츠", kind: "Flat", ratio: "3/4", alt: "Look 1 앞뒤 도식화" },
       // 가봉 사진: 디자인 전개 다음에 따로 나오는 구간. 배경이 투명한 사진이 어울림
