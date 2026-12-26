@@ -137,10 +137,12 @@ window.PORTFOLIO = {
       devText:
         "선뜻 나서지 못하는 내 모습처럼, 몸을 구조적으로 감싸고 여러 겹으로 내면을 숨겼다. 지퍼를 열면 이너 없이 곧바로 맨살이 드러나게 해, 숨김없이 마주하는 순수한 내면을 표현했다.",
       sketches: [
-        { src: "", caption: "스케치 1", kind: "Sketch", ratio: "3/4" },
-        { src: "", caption: "스케치 2", kind: "Sketch", ratio: "3/4" },
-        { src: "images/look2/dev/illust.webp", caption: "디자인 일러스트 1", kind: "Illustration", ratio: "3/4", alt: "Look 2 디자인 일러스트" },
-        { src: "", caption: "디자인 일러스트 2", kind: "Illustration", ratio: "3/4" },
+        // 스케치 발전단계: 줄을 복사해 붙이면 칸이 늘어남
+        { src: "", caption: "스케치 발전단계 1", kind: "Sketch", ratio: "3/4" },
+        { src: "", caption: "스케치 발전단계 2", kind: "Sketch", ratio: "3/4" },
+        { src: "", caption: "스케치 발전단계 3", kind: "Sketch", ratio: "3/4" },
+        { src: "", caption: "스케치 발전단계 4", kind: "Sketch", ratio: "3/4" },
+        { src: "images/look2/dev/illust.webp", caption: "디자인 일러스트", kind: "Illustration", ratio: "3/4", alt: "Look 2 디자인 일러스트" },
       ],
       flats: { src: "images/look2/dev/flat.webp", caption: "도식화", kind: "Flat", ratio: "3/4", alt: "Look 2 앞뒤 도식화" },
       // 가봉 사진: 디자인 전개 다음에 따로 나오는 구간. 배경이 투명한 사진이 어울림
