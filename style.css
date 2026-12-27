@@ -173,9 +173,10 @@ html:not(.js) .sketch-cue { display: none; }
 .mood-head { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: var(--space-md); position: sticky; z-index: var(--z-raised); pointer-events: none; }
 .mood-head .sec-title { max-width: 10ch; }
 .mood-item { position: absolute; z-index: var(--z-base); }
-.m1 { left: 5%; top: 12%; width: 20vw; } .m2 { right: 7%; top: 6%; width: 24vw; } .m3 { left: 39%; top: 34%; width: 16vw; }
-.m4 { left: 9%; top: 55%; width: 22vw; } .m5 { right: 11%; top: 48%; width: 19vw; } .m6 { left: 54%; top: 72%; width: 18vw; }
-.m7 { right: 3%; top: 82%; width: 15vw; } .m8 { left: 2%; top: 86%; width: 15vw; }
+.m1 { left: 5%; top: 12%; width: calc(20vw * var(--k, 1)); } .m2 { right: 7%; top: 6%; width: calc(24vw * var(--k, 1)); } .m3 { left: 39%; top: 34%; width: calc(16vw * var(--k, 1)); }
+.m4 { left: 9%; top: 55%; width: calc(22vw * var(--k, 1)); } .m5 { right: 11%; top: 48%; width: calc(19vw * var(--k, 1)); } .m6 { left: 54%; top: 72%; width: calc(18vw * var(--k, 1)); }
+.m7 { right: 3%; top: 82%; width: calc(15vw * var(--k, 1)); } .m8 { left: 2%; top: 86%; width: calc(15vw * var(--k, 1)); }
+.mood:has(video) { --k: 1.2; } /* 영상 칸 크기 배율: 모두 같은 비율로 커짐 */
 
 /* 5. colour and material */
 .palette { height: 100svh; display: flex; flex-direction: column; padding-block: var(--space-4xl) var(--space-2xl); }
@@ -350,8 +351,10 @@ html:not(.js) .kw { position: static; }
   .about { grid-template-columns: minmax(0, 1fr); }
   .about-photo { position: relative; top: 0; max-width: 28rem; }
   .grad-points { grid-template-columns: minmax(0, 1fr); }
-  .m1, .m2, .m3, .m4, .m5, .m6, .m7, .m8 { width: 40vw; }
+  .m1, .m2, .m3, .m4, .m5, .m6, .m7, .m8 { width: calc(40vw * var(--k, 1)); }
   .m3 { left: 30%; } .m6 { left: 45%; }
+  .mood:has(video) { --k: 1.125; }
+  .mood:has(video) :is(.m1, .m4) { left: 3%; } .mood:has(video) :is(.m2, .m5) { right: 3%; } .mood:has(video) .m6 { left: 52%; }
   .stripe { padding: var(--space-sm); }
   .tl-line { left: 4px; }
   .tl-item, .tl-item.right { width: 100%; margin-left: 0; padding: 0 0 var(--space-3xl) var(--space-xl); }
