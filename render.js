@@ -144,7 +144,7 @@ ${c.toiles && c.toiles.length ? `
         ${cols.map((col) => `<div class="lb-col">${col.map(({ l, n }) => `
           <figure class="look crop">
             ${media(l)}
-            <figcaption>${esc(l.alt || c.title)}</figcaption>
+            <figcaption lang="en">${esc(l.view || c.title)}</figcaption>
           </figure>`).join('')}</div>`).join('')}
       </section>`;
     };
