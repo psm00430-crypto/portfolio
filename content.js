@@ -80,10 +80,8 @@ window.PORTFOLIO = {
         "곪아 부푼 듯한 볼록한 형태를 옷 곳곳에 배치해, 억눌린 감정이 여기저기서 부풀어 오르는 긴장감을 만들었다. 옷을 안과 밖의 경계로 삼아, 곪아 있는 내부와 터져 나온 외부를 한 벌 안에 함께 담았다.",
       sketches: [
         // 스케치 발전단계: 줄을 복사해 붙이면 칸이 늘어남
-        { src: "", caption: "스케치 발전단계 1", kind: "Sketch", ratio: "3/4" },
-        { src: "", caption: "스케치 발전단계 2", kind: "Sketch", ratio: "3/4" },
-        { src: "", caption: "스케치 발전단계 3", kind: "Sketch", ratio: "3/4" },
-        { src: "", caption: "스케치 발전단계 4", kind: "Sketch", ratio: "3/4" },
+        { src: "images/look1/dev/sketch-1.jpg", caption: "스케치 발전단계 1", kind: "Sketch", ratio: "3/4", alt: "Look 1 스케치 발전단계 1, 정면 연필 스케치" },
+        { src: "images/look1/dev/sketch-2.jpg", caption: "스케치 발전단계 2", kind: "Sketch", ratio: "3/4", alt: "Look 1 스케치 발전단계 2, 정면 연필 스케치" },
         { src: "images/look1/dev/illust-2.webp", caption: "디자인 일러스트", kind: "Illustration", ratio: "3/4", alt: "Look 1 디자인 일러스트" },
       ],
       flats: { src: "images/look1/dev/flat.webp", caption: "도식화, 아우터와 팬츠", kind: "Flat", ratio: "3/4", alt: "Look 1 앞뒤 도식화" },
@@ -139,10 +137,8 @@ window.PORTFOLIO = {
         "선뜻 나서지 못하는 내 모습처럼, 몸을 구조적으로 감싸고 여러 겹으로 내면을 숨겼다. 지퍼를 열면 이너 없이 곧바로 맨살이 드러나게 해, 숨김없이 마주하는 순수한 내면을 표현했다.",
       sketches: [
         // 스케치 발전단계: 줄을 복사해 붙이면 칸이 늘어남
-        { src: "", caption: "스케치 발전단계 1", kind: "Sketch", ratio: "3/4" },
-        { src: "", caption: "스케치 발전단계 2", kind: "Sketch", ratio: "3/4" },
-        { src: "", caption: "스케치 발전단계 3", kind: "Sketch", ratio: "3/4" },
-        { src: "", caption: "스케치 발전단계 4", kind: "Sketch", ratio: "3/4" },
+        { src: "images/look2/dev/sketch-1.jpg", caption: "스케치 발전단계 1", kind: "Sketch", ratio: "3/4", alt: "Look 2 스케치 발전단계 1, 정면 연필 스케치" },
+        { src: "images/look2/dev/sketch-2.jpg", caption: "스케치 발전단계 2", kind: "Sketch", ratio: "3/4", alt: "Look 2 스케치 발전단계 2, 정면 연필 스케치" },
         { src: "images/look2/dev/illust.webp", caption: "디자인 일러스트", kind: "Illustration", ratio: "3/4", alt: "Look 2 디자인 일러스트" },
       ],
       flats: { src: "images/look2/dev/flat.webp", caption: "도식화", kind: "Flat", ratio: "3/4", alt: "Look 2 앞뒤 도식화" },
